@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl" class="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>سكينة | بوابتك الروحانية اليومية</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+    <div id="app-container" class="min-h-screen">
+
+        <header class="bg-gray-900/80 backdrop-blur-lg sticky top-0 z-50 shadow-lg border-b border-gray-700/50">
+
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center max-w-lg">
+
+                <div class="flex items-center gap-3 cursor-pointer nav-link flex-shrink-0" data-target="home">
+
+                    <svg class="w-10 h-10 text-accent-dark animated-mosque" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 22H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4C12 4 14 2 16 2C18 2 20 4 20 4V6H4V4C4 4 6 2 8 2C10 2 12 4 12 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 13H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 13H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 22V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 22V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 22V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 6V4C22 2.89543 21.1046 2 20 2h-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 6V4C2 2.89543 2.89543 2 4 2h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+                    <h1 class="text-2xl font-bold text-white">سكينة</h1>
+
+                </div>
+
+                <div class="hidden sm:flex items-center justify-center flex-grow space-x-6 space-x-reverse font-semibold">
+
+                    <a href="#" class="nav-link active" data-target="home">الرئيسية</a>
+
+                    <a href="#" class="nav-link" data-target="prayer-times">الصلاة</a>
+
+                    <a href="#" class="nav-link" data-target="adhkar">الأذكار</a>
+
+                    <a href="#" class="nav-link" data-target="dua-maker">الدعاء</a>
+
+                </div>
+
+                <div class="flex items-center gap-4 flex-shrink-0">
+
+                    <button id="mobile-menu-button" class="sm:hidden p-2"><i data-feather="menu"></i></button>
+
+                </div>
+
+            </nav>
+
+            <div id="mobile-menu" class="hidden sm:hidden bg-gray-800/95 py-4">
+
+                <a href="#" class="nav-link block text-center py-2 px-4" data-target="home">الرئيسية</a>
+
+                <a href="#" class="nav-link block text-center py-2 px-4" data-target="prayer-times">مواقيت الصلاة</a>
+
+                <a href="#" class="nav-link block text-center py-2 px-4" data-target="adhkar">الأذكار</a>
+
+                <a href="#" class="nav-link block text-center py-2 px-4" data-target="dua-maker">صانع الدعاء</a>
+
+            </div>
+
+        </header>
+
+        <main class="container mx-auto px-6 py-12 max-w-lg">
+
+            <section id="home" class="page-section active">
+
+                 <div class="flex flex-col justify-center gap-y-12" style="min-height: calc(100vh - 200px);">
+
+                    <div class="flex flex-col items-center justify-center text-center">
+
+                        <p id="gregorian-date" class="text-gray-300 font-semibold mb-4"></p>
+
+                        <h2 class="text-2xl font-semibold text-gray-300">الصلاة القادمة: <span id="next-prayer-name" class="text-accent-dark font-bold">...</span></h2>
+
+                        <div id="countdown-container" class="flex items-center justify-center gap-4 my-6 text-center">
+
+                            <div><div id="countdown-hours" class="countdown-digit">00</div><div class="countdown-label">ساعة</div></div><div class="text-3xl font-bold">:</div><div><div id="countdown-minutes" class="countdown-digit">00</div><div class="countdown-label">دقيقة</div></div><div class="text-3xl font-bold">:</div><div><div id="countdown-seconds" class="countdown-digit">00</div><div class="countdown-label">ثانية</div></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-8 sm:mt-0">
+
+                        <div class="bg-card-dark p-8 rounded-2xl shadow-lg text-center border border-gray-700/50">
+
+                             <h3 class="text-2xl font-bold text-center mb-6 text-white">✨ الحكمة اليومية</h3>
+
+                            <blockquote id="wisdom-text" class="text-xl italic leading-relaxed text-gray-300">...</blockquote>
+
+                            <footer id="wisdom-source" class="mt-4 text-sm text-accent-dark"></footer>
+
+                            <button id="explain-wisdom-btn" class="mt-6 bg-accent-dark text-bg-dark font-bold py-2 px-6 rounded-full hover:bg-yellow-300 transition-colors duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+
+                                ✨ طلب شرح وتأمل
+
+                            </button>
+
+                            <div id="wisdom-explanation-container" class="mt-6 text-right hidden">
+
+                                <div class="p-6 bg-gray-900/50 rounded-lg border border-gray-700">
+
+                                    <div id="explanation-content" class="whitespace-pre-wrap leading-relaxed"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                 </div>
+
+            </section>
+
+            <section id="prayer-times" class="page-section">
+
+                <div class="bg-card-dark/70 backdrop-blur-sm rounded-2xl shadow-xl p-6 md:p-10 border border-gray-700/50">
+
+                    <div class="text-center mb-12">
+
+                        <h2 class="text-4xl font-extrabold text-white">مواقيت الصلاة</h2>
+
+                        <p id="location" class="text-gray-400 mt-4 text-lg">لمدينة المنصورة، مصر</p>
+
+                    </div>
+
+                    <div id="prayer-times-container" class="grid grid-cols-1 gap-6"></div>
+
+                </div>
+
+            </section>
+
+            <section id="adhkar" class="page-section">
+
+                 <div class="bg-card-dark/70 backdrop-blur-sm rounded-2xl shadow-xl p-6 md:p-10 border border-gray-700/50">
+
+                    <div class="text-center mb-8"><h2 class="text-4xl font-extrabold text-white">أذكار اليوم</h2></div>
+
+                    <div class="flex justify-center flex-wrap gap-3 mb-8"><button class="adhkar-type-btn active" data-type="morning">أذكار الصباح</button><button class="adhkar-type-btn" data-type="evening">أذكار المساء</button><button class="adhkar-type-btn" data-type="after_prayer">أذكار بعد الصلاة</button></div>
+
+                    <div class="relative px-10 sm:px-12">
+
+                        <div class="carousel-container rounded-lg">
+
+                            <div id="adhkar-track" class="carousel-track"></div>
+
+                        </div>
+
+                        <button id="prev-btn" class="absolute top-1/2 -translate-y-1/2 right-0 p-2 bg-gray-700/50 text-white rounded-full shadow-md hover:bg-gray-600 transition-all focus:outline-none"><i data-feather="chevron-right"></i></button>
+
+                        <button id="next-btn" class="absolute top-1/2 -translate-y-1/2 left-0 p-2 bg-gray-700/50 text-white rounded-full shadow-md hover:bg-gray-600 transition-all focus:outline-none"><i data-feather="chevron-left"></i></button>
+
+                    </div>
+
+                    <div id="adhkar-counter" class="text-center mt-6 text-gray-400 font-semibold"></div>
+
+                 </div>
+
+            </section>
+
+            <section id="dua-maker" class="page-section">
+
+                 <div class="bg-card-dark/70 backdrop-blur-sm rounded-2xl shadow-xl p-8 border border-gray-700/50">
+
+                    <div class="text-center mb-8">
+
+                        <h2 class="text-4xl font-extrabold text-white">✨ صانع الدعاء الشخصي</h2>
+
+                        <p class="text-gray-400 mt-4 text-lg">صف شعورك أو ما تريد الدعاء به، وسيقوم الذكاء الاصطناعي بصياغة دعاء مخصص لك.</p>
+
+                    </div>
+
+                    <textarea id="dua-input" rows="4" class="w-full bg-gray-900/50 p-4 rounded-lg border border-gray-600 focus:ring-2 focus:ring-accent-dark focus:border-accent-dark transition-colors" placeholder="مثال: أشعر بالقلق من امتحان الغد، أحتاج دعاءً يبعث في نفسي الطمأنينة..."></textarea>
+
+                    <button id="dua-maker-btn" class="w-full mt-6 bg-accent-dark text-bg-dark font-bold py-3 px-6 rounded-full hover:bg-yellow-300 transition-colors duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+
+                        ✨ صياغة الدعاء
+
+                    </button>
+
+                    <div id="dua-result-container" class="mt-6 text-right hidden">
+
+                        <div class="p-6 bg-gray-900/50 rounded-lg border border-gray-700">
+
+                            <div id="dua-result-content" class="whitespace-pre-wrap leading-relaxed"></div>
+
+                        </div>
+
+                    </div>
+
+                 </div>
+
+            </section>
+
+        </main>
+
+        <footer class="bg-gray-800 border-t border-gray-700 py-6 mt-16">
+
+            <div class="container mx-auto text-center text-gray-400 max-w-lg"><p>&copy; <span id="currentYear"></span> جميع الحقوق محفوظة لموقع سكينة.</p></div>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

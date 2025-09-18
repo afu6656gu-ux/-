@@ -1,0 +1,181 @@
+:root {
+
+    --bg-dark: #0D1B2A; 
+
+    --card-dark: #1B263B;
+
+    --text-dark: #E0E1DD;
+
+    --primary-dark: #48BB78;
+
+    --accent-dark: #FBBF24; /* Amber 400 */
+
+    --accent-glow: rgba(251, 191, 36, 0.4);
+
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+
+    font-family: 'Cairo', sans-serif;
+
+    background-color: var(--bg-dark);
+
+    color: var(--text-dark);
+
+    overflow-x: hidden; /* Prevents all horizontal scrolling */
+
+}
+
+#app-container {
+
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FBBF24' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2-H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+}
+
+.page-section { display: none; animation: fadeIn 0.6s ease-in-out; min-height: 70vh; }
+
+.page-section.active { display: block; }
+
+@keyframes fadeIn {
+
+    from { opacity: 0; transform: translateY(10px); }
+
+    to { opacity: 1; transform: translateY(0); }
+
+}
+
+.nav-link { white-space: nowrap; }
+
+.nav-link.active { color: var(--accent-dark); text-shadow: 0 0 10px var(--accent-glow); }
+
+#countdown-container { color: var(--accent-dark); animation: fadeIn 1s ease-in-out; }
+
+.countdown-digit { font-size: 2.5rem; font-weight: 700; min-width: 60px; }
+
+.countdown-label { font-size: 0.8rem; text-transform: uppercase; }
+
+.next-prayer {
+
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), var(--card-dark));
+
+    border-top: 3px solid var(--accent-dark);
+
+    transform: scale(1.05);
+
+    box-shadow: 0 0 35px var(--accent-glow);
+
+}
+
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+.animated-mosque { animation: pulse 4s infinite ease-in-out; }
+
+.carousel-container { overflow: hidden; }
+
+.carousel-track { display: flex; transition: transform 0.5s ease-in-out; }
+
+.carousel-slide { min-width: 100%; box-sizing: border-box; }
+
+.skeleton-card { background-color: #1B263B; animation: skeleton-pulse 1.5s infinite ease-in-out; }
+
+@keyframes skeleton-pulse {
+
+    0% { background-color: #1B263B; }
+
+    50% { background-color: #25334c; }
+
+    100% { background-color: #1B263B; }
+
+}
+
+@keyframes slideInUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.prayer-card-animated {
+
+    animation-fill-mode: both;
+
+}
+
+.spinner {
+
+    width: 48px;
+
+    height: 48px;
+
+    border: 5px solid var(--text-dark);
+
+    border-bottom-color: var(--accent-dark);
+
+    border-radius: 50%;
+
+    display: inline-block;
+
+    box-sizing: border-box;
+
+    animation: rotation 1s linear infinite;
+
+}
+
+@keyframes rotation {
+
+    0% {
+
+        transform: rotate(0deg);
+
+    }
+
+    100% {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+.adhkar-type-btn { 
+
+    display: inline-block; 
+
+    padding: 0.5rem 1.25rem; 
+
+    border-radius: 9999px; 
+
+    transition: all 0.3s; 
+
+    font-weight: 600; 
+
+    border: 2px solid #4b5563; 
+
+    color: #d1d5db; 
+
+}
+
+.adhkar-type-btn.active { 
+
+    border-color: var(--accent-dark); 
+
+    background-color: var(--accent-dark); 
+
+    color: #111827; 
+
+}
