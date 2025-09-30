@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم أهلاوي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .modal { transition: opacity 0.3s ease; }
+        .modal-content { transition: transform 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center bg-gray-900">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-sm">
+            <img src="https://i.postimg.cc/DfcYTY9s/Al-Ahly-SC-logo-23-svg-1.png" alt="شعار أهلاوي" class="w-20 h-20 mx-auto mb-4">
+            <h1 class="text-2xl font-bold text-center mb-6 text-red-800">لوحة التحكم</h1>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="password" class="block text-gray-700 mb-2">كلمة المرور</label>
+                    <input type="password" id="password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+                <button type="submit" class="w-full bg-red-800 text-white font-bold py-2 rounded-lg hover:bg-red-900 transition">دخول</button>
+                <p id="login-error" class="text-red-500 text-center mt-4 hidden">كلمة المرور غير صحيحة.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div id="dashboard-content" class="hidden">
+        <header class="bg-white shadow-md p-4 flex justify-between items-center sticky top-0 z-40">
+            <h1 class="text-xl font-bold text-red-800">إدارة المحتوى</h1>
+            <button id="logout-btn" class="bg-gray-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition">تسجيل الخروج</button>
+        </header>
+
+        <main class="p-6">
+            <!-- Site Settings Section -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">إعدادات الموقع العامة</h2>
+                <form id="settings-form">
+                    <fieldset class="border p-4 rounded-md mb-4">
+                        <legend class="px-2 font-semibold text-red-800">القسم الرئيسي (Hero)</legend>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="md:col-span-2">
+                                <label for="heroTitle" class="block text-sm font-medium text-gray-700 mb-1">العنوان الرئيسي</label>
+                                <input type="text" id="heroTitle" placeholder="مثال: مرحبا بك في موقع أهلاوي" class="p-2 border rounded w-full">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="heroSubtitle" class="block text-sm font-medium text-gray-700 mb-1">النص الفرعي</label>
+                                <textarea id="heroSubtitle" placeholder="مثال: تابع مواعيد المباريات..." class="p-2 border rounded w-full" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </fieldset>
+                    
+                    <div class="text-right">
+                        <button type="submit" class="bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition">
+                            <i class="fas fa-save mr-2"></i> حفظ الإعدادات
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Matches Management Section -->
+             <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex justify-between items-center mb-4 border-b pb-2">
+                    <h2 class="text-2xl font-bold text-gray-800">إدارة المباريات</h2>
+                    <button id="add-match-btn" class="bg-red-800 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-900 transition"><i class="fas fa-plus mr-2"></i> إضافة مباراة</button>
+                </div>
+                <div id="matches-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <p class="text-center text-gray-500 col-span-full">جاري تحميل المباريات...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="match-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50 opacity-0">
+        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-2xl p-6 transform scale-95 max-h-screen overflow-y-auto">
+            <h2 id="modal-title" class="text-2xl font-bold mb-6 text-red-800">إضافة مباراة جديدة</h2>
+            <form id="match-form">
+                <input type="hidden" id="match-id">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" id="homeTeamName" placeholder="اسم الفريق المضيف" class="p-2 border rounded" required>
+                    <input type="text" id="awayTeamName" placeholder="اسم الفريق الضيف" class="p-2 border rounded" required>
+                    <input type="url" id="homeTeamLogo" placeholder="رابط شعار الفريق المضيف" class="p-2 border rounded" required>
+                    <input type="url" id="awayTeamLogo" placeholder="رابط شعar الفريق الضيف" class="p-2 border rounded" required>
+                    <input type="text" id="competition" placeholder="البطولة" class="p-2 border rounded" required>
+                    <input type="text" id="round" placeholder="الجولة/الدور" class="p-2 border rounded" required>
+                    <input type="datetime-local" id="dateTime" class="p-2 border rounded" required title="تاريخ ووقت المباراة">
+                    <input type="text" id="stadium" placeholder="الملعب" class="p-2 border rounded" required>
+                </div>
+                <div class="mt-4">
+                    <label class="flex items-center space-x-2 rtl:space-x-reverse">
+                        <input type="checkbox" id="isBookable" class="h-5 w-5 text-red-600">
+                        <span>متاحة للحجز؟</span>
+                    </label>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3 rtl:space-x-reverse">
+                    <button type="button" id="cancel-btn" class="bg-gray-300 py-2 px-4 rounded-lg hover:bg-gray-400 transition">إلغاء</button>
+                    <button type="submit" class="bg-red-800 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-900 transition">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, addDoc, doc, updateDoc, deleteDoc, Timestamp, query, orderBy, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const matchesCollection = collection(db, "matches");
+            const siteContentDoc = doc(db, "site_content", "main");
+
+            // --- Auth ---
+            const loginScreen = document.getElementById('login-screen');
+            const dashboardContent = document.getElementById('dashboard-content');
+            const loginForm = document.getElementById('login-form');
+            const passwordInput = document.getElementById('password');
+            const loginError = document.getElementById('login-error');
+            const logoutBtn = document.getElementById('logout-btn');
+            const ADMIN_PASSWORD = "admin"; 
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (passwordInput.value === ADMIN_PASSWORD) {
+                    loginScreen.classList.add('hidden');
+                    dashboardContent.classList.remove('hidden');
+                    sessionStorage.setItem('isAdminAuthenticated', 'true');
+                } else {
+                    loginError.classList.remove('hidden');
+                }
+            });
+
+            logoutBtn.addEventListener('click', () => {
+                sessionStorage.removeItem('isAdminAuthenticated');
+                window.location.reload();
+            });
+            
+            if (sessionStorage.getItem('isAdminAuthenticated') === 'true') {
+                 loginScreen.classList.add('hidden');
+                 dashboardContent.classList.remove('hidden');
+            }
+
+            // --- Site Settings ---
+            const settingsForm = document.getElementById('settings-form');
+            onSnapshot(siteContentDoc, (doc) => {
+                if(doc.exists()) {
+                    const data = doc.data();
+                    document.getElementById('heroTitle').value = data.heroTitle || '';
+                    document.getElementById('heroSubtitle').value = data.heroSubtitle || '';
+                }
+            });
+            settingsForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const settingsData = {
+                    heroTitle: document.getElementById('heroTitle').value,
+                    heroSubtitle: document.getElementById('heroSubtitle').value,
+                };
+                try {
+                    await setDoc(siteContentDoc, settingsData, { merge: true });
+                    alert('تم حفظ الإعدادات بنجاح!');
+                } catch(error) {
+                    console.error("Error saving settings:", error);
+                    alert("حدث خطأ أثناء حفظ الإعدادات.");
+                }
+            });
+
+            // --- Modal ---
+            const modal = document.getElementById('match-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const addMatchBtn = document.getElementById('add-match-btn');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const matchForm = document.getElementById('match-form');
+
+            function openModal() {
+                modal.classList.remove('hidden', 'opacity-0');
+                setTimeout(() => modal.querySelector('.modal-content').classList.remove('scale-95'), 10);
+            }
+            function closeModal() {
+                modal.querySelector('.modal-content').classList.add('scale-95');
+                modal.classList.add('opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    matchForm.reset();
+                    document.getElementById('match-id').value = '';
+                }, 300);
+            }
+            addMatchBtn.addEventListener('click', () => {
+                modalTitle.innerText = "إضافة مباراة جديدة";
+                openModal();
+            });
+            cancelBtn.addEventListener('click', closeModal);
+
+            // --- Matches CRUD ---
+            matchForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('match-id').value;
+                const matchData = {
+                    homeTeamName: document.getElementById('homeTeamName').value,
+                    awayTeamName: document.getElementById('awayTeamName').value,
+                    homeTeamLogo: document.getElementById('homeTeamLogo').value,
+                    awayTeamLogo: document.getElementById('awayTeamLogo').value,
+                    competition: document.getElementById('competition').value,
+                    round: document.getElementById('round').value,
+                    dateTime: Timestamp.fromDate(new Date(document.getElementById('dateTime').value)),
+                    stadium: document.getElementById('stadium').value,
+                    isBookable: document.getElementById('isBookable').checked,
+                };
+                try {
+                    if (id) { 
+                        await updateDoc(doc(db, "matches", id), matchData);
+                    } else {
+                        await addDoc(matchesCollection, matchData);
+                    }
+                    closeModal();
+                } catch(error) {
+                    console.error("Error saving match: ", error);
+                    alert("حدث خطأ أثناء حفظ المباراة.");
+                }
+            });
+            const matchesList = document.getElementById('matches-list');
+            const matchesQuery = query(matchesCollection, orderBy("dateTime", "desc"));
+            onSnapshot(matchesQuery, (snapshot) => {
+                if(snapshot.empty) {
+                    matchesList.innerHTML = '<p class="text-center text-gray-500 col-span-full">لم يتم إضافة أي مباريات بعد.</p>';
+                    return;
+                }
+                matchesList.innerHTML = '';
+                snapshot.forEach(doc => {
+                    const match = { id: doc.id, ...doc.data() };
+                    const matchDate = match.dateTime.toDate();
+                    const card = document.createElement('div');
+                    card.className = "bg-white p-4 rounded-lg shadow-md";
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="font-bold text-lg">${match.homeTeamName} vs ${match.awayTeamName}</p>
+                                <p class="text-sm text-gray-500">${match.competition} - ${match.round}</p>
+                                <p class="text-sm text-gray-500">${matchDate.toLocaleString('ar-EG', {dateStyle: 'full', timeStyle: 'short'})}</p>
+                            </div>
+                            <div class="flex space-x-2 rtl:space-x-reverse">
+                                <button data-id="${match.id}" class="edit-btn text-blue-500 hover:text-blue-700 text-lg"><i class="fas fa-edit"></i></button>
+                                <button data-id="${match.id}" class="delete-btn text-red-500 hover:text-red-700 text-lg"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                    matchesList.appendChild(card);
+                });
+                document.querySelectorAll('.edit-btn').forEach(btn => btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.dataset.id;
+                    const matchDoc = snapshot.docs.find(doc => doc.id === id);
+                    if (matchDoc) {
+                        const data = matchDoc.data();
+                        document.getElementById('match-id').value = id;
+                        document.getElementById('homeTeamName').value = data.homeTeamName;
+                        document.getElementById('awayTeamName').value = data.awayTeamName;
+                        document.getElementById('homeTeamLogo').value = data.homeTeamLogo;
+                        document.getElementById('awayTeamLogo').value = data.awayTeamLogo;
+                        document.getElementById('competition').value = data.competition;
+                        document.getElementById('round').value = data.round;
+                        const date = data.dateTime.toDate();
+                        date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+                        document.getElementById('dateTime').value = date.toISOString().slice(0,16);
+                        document.getElementById('stadium').value = data.stadium;
+                        document.getElementById('isBookable').checked = data.isBookable;
+                        modalTitle.innerText = "تعديل المباراة";
+                        openModal();
+                    }
+                }));
+                document.querySelectorAll('.delete-btn').forEach(btn => btn.addEventListener('click', async (e) => {
+                    const id = e.currentTarget.dataset.id;
+                    if (confirm('هل أنت متأكد من حذف هذه المباراة؟')) {
+                        await deleteDoc(doc(db, "matches", id));
+                    }
+                }));
+            });
+        } catch (e) {
+            console.error("Firebase initialization failed:", e);
+            document.body.innerHTML = `<div class="text-center p-10"><h2 class="text-2xl font-bold text-red-700">خطأ في الاتصال بقاعدة البيانات</h2><p class="text-gray-600 mt-4">يبدو أن هناك مشكلة في إعدادات Firebase. يرجى التأكد من صحة البيانات.</p><p class="text-gray-500 mt-2">Error: ${e.message}</p></div>`;
+        }
+    </script>
+</body>
+</html>
+
